@@ -34,19 +34,35 @@ export function decodeCorridorBuffer(buffer: ArrayBuffer): CorridorData {
     return { count, idx, handDm, reach };
 }
 
-/** Browser helper: fetch and gunzip corridor.bin.gz using DecompressionStream. */
+
+/** Browser helper: fetch corridor.bin.gz, handling both auto-decompressed and raw gzip responses. */
 export async function fetchCorridor(url: string): Promise<CorridorData> {
     const resp = await fetch(url);
     if (!resp.ok) {
         throw new Error(`Failed to load ${url}: HTTP ${resp.status}`);
     }
-    if (!resp.body) {
-        throw new Error(`Empty response body for ${url}`);
+    const raw = await resp.arrayBuffer();
+
+    // If the server sent Content-Encoding: gzip, the browser already decompressed it.
+    if (raw.byteLength >= 4) {
+        const count = new DataView(raw).getUint32(0, true);
+        if (raw.byteLength === 4 + count * 8) {
+            return decodeCorridorBuffer(raw);
+        }
     }
-    const ds = new DecompressionStream("gzip");
-    const decompressed = resp.body.pipeThrough(ds);
-    const buffer = await new Response(decompressed).arrayBuffer();
-    return decodeCorridorBuffer(buffer);
+
+    // Otherwise check for gzip magic bytes (0x1f 0x8b) and decompress in-browser.
+    const bytes = new Uint8Array(raw);
+    if (bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b) {
+        const ds = new DecompressionStream("gzip");
+        const decompressed = new Blob([raw]).stream().pipeThrough(ds);
+        const buffer = await new Response(decompressed).arrayBuffer();
+        return decodeCorridorBuffer(buffer);
+    }
+
+    throw new Error(
+        `Unexpected corridor format for ${url} (${raw.byteLength} bytes, header: 0x${bytes[0]?.toString(16)} 0x${bytes[1]?.toString(16)})`,
+    );
 }
 
 /** Map peak flood depth (m) to the discrete exposure classes in the build brief. */

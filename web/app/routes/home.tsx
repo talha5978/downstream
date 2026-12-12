@@ -1,13 +1,16 @@
-import type { Route } from "./+types/home";
-import { Welcome } from "../welcome/welcome";
+import { DownstreamApp } from "../../src/components/DownstreamApp";
 
-export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "New React Router App" },
-    { name: "description", content: "Welcome to React Router!" },
-  ];
+export function meta() {
+    return [
+        { title: "Downstream — Probabilistic GLOF Simulator" },
+        {
+            name: "description",
+            content:
+                "Client-side glacial lake outburst flood routing and Monte Carlo exposure simulator for Northern Pakistan valleys.",
+        },
+    ];
 }
 
 export default function Home() {
-  return <Welcome />;
+    return <DownstreamApp />;
 }

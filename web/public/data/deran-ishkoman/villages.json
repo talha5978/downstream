@@ -1,0 +1,200 @@
+[
+  {
+    "id": "osm-11465101229",
+    "name": "Howar",
+    "lon": 73.794997,
+    "lat": 36.568903,
+    "cellIndex": 221706,
+    "reachId": 5,
+    "hand": 39.07
+  },
+  {
+    "id": "osm-4012085027",
+    "name": "Gutulti",
+    "lon": 73.795458,
+    "lat": 36.564716,
+    "cellIndex": 234971,
+    "reachId": 7,
+    "hand": 19.79
+  },
+  {
+    "id": "osm-4012085047",
+    "name": "Faizabad Ishkhoman",
+    "lon": 73.829038,
+    "lat": 36.535116,
+    "cellIndex": 329568,
+    "reachId": 16,
+    "hand": 37.02
+  },
+  {
+    "id": "osm-4012085235",
+    "name": "Ishkoman Payeen",
+    "lon": 73.818896,
+    "lat": 36.531688,
+    "cellIndex": 332873,
+    "reachId": 16,
+    "hand": 38.53
+  },
+  {
+    "id": "osm-4012085050",
+    "name": "Tushkin",
+    "lon": 73.851125,
+    "lat": 36.516539,
+    "cellIndex": 392645,
+    "reachId": 24,
+    "hand": 38.72
+  },
+  {
+    "id": "osm-4012083187",
+    "name": "Dalti",
+    "lon": 73.845873,
+    "lat": 36.501551,
+    "cellIndex": 429935,
+    "reachId": 26,
+    "hand": 34.39
+  },
+  {
+    "id": "osm-4012076045",
+    "name": "Thapushkin",
+    "lon": 73.835932,
+    "lat": 36.469735,
+    "cellIndex": 526896,
+    "reachId": 34,
+    "hand": 18.99
+  },
+  {
+    "id": "osm-4012078160",
+    "name": "Gishgish",
+    "lon": 73.847111,
+    "lat": 36.469527,
+    "cellIndex": 531067,
+    "reachId": 35,
+    "hand": 39.06
+  },
+  {
+    "id": "osm-4012071655",
+    "name": "Barjungal",
+    "lon": 73.846121,
+    "lat": 36.44556,
+    "cellIndex": 601522,
+    "reachId": 41,
+    "hand": 38.59
+  },
+  {
+    "id": "osm-4012068394",
+    "name": "Asambar",
+    "lon": 73.832013,
+    "lat": 36.41716,
+    "cellIndex": 688537,
+    "reachId": 49,
+    "hand": 7.4
+  },
+  {
+    "id": "osm-4012071571",
+    "name": "Shonas",
+    "lon": 73.845194,
+    "lat": 36.407202,
+    "cellIndex": 714268,
+    "reachId": 50,
+    "hand": 39.51
+  },
+  {
+    "id": "osm-4012075689",
+    "name": "Shulja",
+    "lon": 73.839671,
+    "lat": 36.386719,
+    "cellIndex": 782235,
+    "reachId": 57,
+    "hand": 34.84
+  },
+  {
+    "id": "osm-4012071274",
+    "name": "Phakora",
+    "lon": 73.848832,
+    "lat": 36.381073,
+    "cellIndex": 799671,
+    "reachId": 59,
+    "hand": 23.27
+  },
+  {
+    "id": "osm-4012070540",
+    "name": "Chatorkhand",
+    "lon": 73.846664,
+    "lat": 36.347114,
+    "cellIndex": 894992,
+    "reachId": 65,
+    "hand": 39.67
+  },
+  {
+    "id": "osm-4012067857",
+    "name": "Birgal / Kuchdeh",
+    "lon": 73.832715,
+    "lat": 36.329461,
+    "cellIndex": 956301,
+    "reachId": 71,
+    "hand": 39.26
+  },
+  {
+    "id": "osm-4012067350",
+    "name": "Hasis",
+    "lon": 73.790779,
+    "lat": 36.288828,
+    "cellIndex": 1080525,
+    "reachId": 85,
+    "hand": 3.63
+  },
+  {
+    "id": "osm-4012071195",
+    "name": "Daeen",
+    "lon": 73.825746,
+    "lat": 36.351987,
+    "cellIndex": null,
+    "reachId": null,
+    "hand": null
+  },
+  {
+    "id": "osm-13250788775",
+    "name": "Damas",
+    "lon": 73.738286,
+    "lat": 36.200532,
+    "cellIndex": null,
+    "reachId": null,
+    "hand": null
+  },
+  {
+    "id": "osm-3997324796",
+    "name": "Glodass",
+    "lon": 73.747008,
+    "lat": 36.220631,
+    "cellIndex": null,
+    "reachId": null,
+    "hand": null
+  },
+  {
+    "id": "osm-3997319257",
+    "name": "Hatoon/Mayoon",
+    "lon": 73.756315,
+    "lat": 36.265933,
+    "cellIndex": null,
+    "reachId": null,
+    "hand": null
+  },
+  {
+    "id": "osm-4012086604",
+    "name": "Mominabad",
+    "lon": 73.872449,
+    "lat": 36.510692,
+    "cellIndex": null,
+    "reachId": null,
+    "hand": null
+  },
+  {
+    "id": "osm-4012068389",
+    "name": "Phamani",
+    "lon": 73.814511,
+    "lat": 36.307865,
+    "cellIndex": null,
+    "reachId": null,
+    "hand": null
+  }
+]

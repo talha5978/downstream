@@ -1,0 +1,245 @@
+[
+  {
+    "id": "osm-4025930371",
+    "name": "Hasanabad",
+    "lon": 74.598825,
+    "lat": 36.296131,
+    "cellIndex": 509082,
+    "reachId": 14,
+    "hand": 38.68
+  },
+  {
+    "id": "osm-738979001",
+    "name": "Shayar Nagar",
+    "lon": 74.617353,
+    "lat": 36.29566,
+    "cellIndex": 500071,
+    "reachId": 16,
+    "hand": 35.72
+  },
+  {
+    "id": "osm-738978986",
+    "name": "Hakucher Nagar",
+    "lon": 74.613734,
+    "lat": 36.273503,
+    "cellIndex": 605022,
+    "reachId": 20,
+    "hand": 37.37
+  },
+  {
+    "id": "osm-738297220",
+    "name": "Minapin",
+    "lon": 74.535871,
+    "lat": 36.252337,
+    "cellIndex": 708480,
+    "reachId": 38,
+    "hand": 34.72
+  },
+  {
+    "id": "osm-738297218",
+    "name": "Pisan",
+    "lon": 74.517738,
+    "lat": 36.250081,
+    "cellIndex": 712308,
+    "reachId": 42,
+    "hand": 38.59
+  },
+  {
+    "id": "osm-738288616",
+    "name": "Gulmet Nagar",
+    "lon": 74.478125,
+    "lat": 36.241372,
+    "cellIndex": 752364,
+    "reachId": 52,
+    "hand": 39.63
+  },
+  {
+    "id": "osm-738288583",
+    "name": "Khanabad",
+    "lon": 74.4541,
+    "lat": 36.246173,
+    "cellIndex": 753589,
+    "reachId": 57,
+    "hand": 34.13
+  },
+  {
+    "id": "osm-4023663204",
+    "name": "Masot Thol Nagar",
+    "lon": 74.448919,
+    "lat": 36.240678,
+    "cellIndex": 757469,
+    "reachId": 58,
+    "hand": 37.47
+  },
+  {
+    "id": "osm-4023562489",
+    "name": "Thol Nagar",
+    "lon": 74.437519,
+    "lat": 36.239906,
+    "cellIndex": 763907,
+    "reachId": 61,
+    "hand": 38.36
+  },
+  {
+    "id": "osm-735104916",
+    "name": "Mayoon",
+    "lon": 74.425143,
+    "lat": 36.241021,
+    "cellIndex": 778127,
+    "reachId": 63,
+    "hand": 37.87
+  },
+  {
+    "id": "osm-4023491500",
+    "name": "Nilt",
+    "lon": 74.410246,
+    "lat": 36.235979,
+    "cellIndex": 778085,
+    "reachId": 66,
+    "hand": 19.71
+  },
+  {
+    "id": "osm-752645245",
+    "name": "Hussinabad",
+    "lon": 74.389893,
+    "lat": 36.250729,
+    "cellIndex": 732659,
+    "reachId": 71,
+    "hand": 36.9
+  },
+  {
+    "id": "osm-4023198983",
+    "name": "Akbarabad Chalt",
+    "lon": 74.325045,
+    "lat": 36.242941,
+    "cellIndex": 766166,
+    "reachId": 87,
+    "hand": 39.16
+  },
+  {
+    "id": "osm-747749296",
+    "name": "Gowatchi Nomal",
+    "lon": 74.279175,
+    "lat": 36.174283,
+    "cellIndex": 1082258,
+    "reachId": 109,
+    "hand": 31.73
+  },
+  {
+    "id": "osm-734223824",
+    "name": "Aliabad",
+    "lon": 74.616672,
+    "lat": 36.305981,
+    "cellIndex": null,
+    "reachId": null,
+    "hand": null
+  },
+  {
+    "id": "osm-738978997",
+    "name": "Askurdass Nagar",
+    "lon": 74.635229,
+    "lat": 36.301211,
+    "cellIndex": null,
+    "reachId": null,
+    "hand": null
+  },
+  {
+    "id": "osm-4023201750",
+    "name": "Chalt Bala",
+    "lon": 74.332874,
+    "lat": 36.256849,
+    "cellIndex": null,
+    "reachId": null,
+    "hand": null
+  },
+  {
+    "id": "osm-4023193239",
+    "name": "Chalt Payeen",
+    "lon": 74.315785,
+    "lat": 36.243498,
+    "cellIndex": null,
+    "reachId": null,
+    "hand": null
+  },
+  {
+    "id": "osm-4025918437",
+    "name": "Dodimal Nagar",
+    "lon": 74.586454,
+    "lat": 36.253345,
+    "cellIndex": null,
+    "reachId": null,
+    "hand": null
+  },
+  {
+    "id": "osm-735104912",
+    "name": "Jaglot",
+    "lon": 74.30447,
+    "lat": 36.180675,
+    "cellIndex": null,
+    "reachId": null,
+    "hand": null
+  },
+  {
+    "id": "osm-4025903792",
+    "name": "Miachar Nagar",
+    "lon": 74.570128,
+    "lat": 36.246857,
+    "cellIndex": null,
+    "reachId": null,
+    "hand": null
+  },
+  {
+    "id": "osm-735133953",
+    "name": "Murtazabad",
+    "lon": 74.599708,
+    "lat": 36.282089,
+    "cellIndex": null,
+    "reachId": null,
+    "hand": null
+  },
+  {
+    "id": "osm-752645241",
+    "name": "Nasirabad Hindi",
+    "lon": 74.523284,
+    "lat": 36.264636,
+    "cellIndex": null,
+    "reachId": null,
+    "hand": null
+  },
+  {
+    "id": "osm-4025920123",
+    "name": "Phakar",
+    "lon": 74.598593,
+    "lat": 36.266714,
+    "cellIndex": null,
+    "reachId": null,
+    "hand": null
+  },
+  {
+    "id": "osm-738262486",
+    "name": "Rahimabad",
+    "lon": 74.299311,
+    "lat": 36.105278,
+    "cellIndex": null,
+    "reachId": null,
+    "hand": null
+  },
+  {
+    "id": "osm-737324983",
+    "name": "Sikandarabad",
+    "lon": 74.374844,
+    "lat": 36.242542,
+    "cellIndex": null,
+    "reachId": null,
+    "hand": null
+  },
+  {
+    "id": "osm-4023316198",
+    "name": "Tongdass Jafarabad",
+    "lon": 74.392995,
+    "lat": 36.238003,
+    "cellIndex": null,
+    "reachId": null,
+    "hand": null
+  }
+]

@@ -1,0 +1,81 @@
+# Downstream — Valley & Terrain Pipeline Configuration
+# All breach scenarios are hypothetical user inputs; coordinates mark
+# approximate glacial lake / terminus outlets for D8 main-stem tracing.
+
+defaults:
+  dem_source: "copernicus-glo30"   # AWS open data: s3://copernicus-dem-30m/
+  cell_size_m: 30                  # Output UTM raster resolution (m)
+  snap_radius_m: 400               # Radius to snap outlet to max flow-accumulation cell
+  reach_length_m: 500              # Target main-stem reach length (m)
+  slope_smooth_window_m: 2000      # Bed-slope smoothing window along stem (m)
+  min_slope: 0.001                 # Lower clamp on reach slope (m/m)
+  corridor_max_hand_m: 40.0        # Maximum HAND retained in corridor mask (m)
+  corridor_max_dist_m: 1500.0      # Maximum lateral distance from stem (m)
+  stage_step_m: 0.25               # Rating-table stage grid increment (m)
+  stage_max_m: 40.0                # Rating-table maximum stage (m)
+  village_snap_radius_m: 400.0     # Max distance to snap OSM village to corridor cell
+
+valleys:
+  - id: "hassanabad-hunza"
+    name: "Hassanabad – Hunza Valley"
+    region: "Gilgit-Baltistan"
+    utm_epsg: 32643                # UTM Zone 43N
+    # [min_lon, min_lat, max_lon, max_lat] covering Shisper outlet down Hunza River past Chalt
+    bbox: [74.25, 36.08, 74.68, 36.40]
+    lake:
+      name: "Shisper Terminus (Hypothetical Breach)"
+      # Published gorge outlet cross-section R1 (36°21'05"N, 74°34'24"E)
+      lat: 36.3514
+      lon: 74.5733
+      default_dam_type: "ice"
+      default_volume_m3: 6200000   # Comparable in scale to May 2022 event (~6.23M m3)
+    stem_length_km: 65.0
+    notes: "Primary MVP valley; runs from Shisper/Hassanabad stream into Hunza River past Aliabad, Nasirabad, Mayoon, and Chalt."
+
+  - id: "passu-gojal"
+    name: "Passu – Upper Hunza (Gojal)"
+    region: "Gilgit-Baltistan"
+    utm_epsg: 32643                # UTM Zone 43N
+    # Covers Passu Lake down Hunza River through Hussaini, Ghulkin, Gulmit to Shishkat/Attabad
+    bbox: [74.78, 36.29, 74.95, 36.50]
+    lake:
+      name: "Passu Glacial Lake (Hypothetical Breach)"
+      # Verify exact outlet pixel on satellite imagery; snap_radius_m handles minor offset
+      lat: 36.4585
+      lon: 74.8775
+      default_dam_type: "moraine"
+      default_volume_m3: 5000000
+    stem_length_km: 24.0           # Terminates at Attabad Lake headwaters (~24 km downstream)
+    notes: "Downstream chain: Passu, Hussaini, Ghulkin, Gulmit, and Shishkat before entering Attabad Lake."
+
+  - id: "deran-ishkoman"
+    name: "Deran – Ishkoman Valley"
+    region: "Gilgit-Baltistan (Ghizer)"
+    utm_epsg: 32643                # UTM Zone 43N
+    # Covers Deran Glacier/Gutulti watershed down Ishkoman River toward Chatorkhand
+    bbox: [73.68, 36.18, 73.95, 36.64]
+    lake:
+      name: "Deran Glacial Lake (Hypothetical Breach)"
+      # Published terminus lake coordinates (36.593767°N, 73.811659°E; 3,436 m a.s.l.)
+      lat: 36.5938
+      lon: 73.8117
+      default_dam_type: "moraine"
+      default_volume_m3: 3000000
+    stem_length_km: 55.0
+    notes: "Flows from Gutulti watershed south along Ishkoman River past Immit and Chatorkhand."
+
+  # Optional 4th valley (Khyber Pakhtunkhwa, UTM Zone 42N).
+  # Uncomment after pinning the exact Reshun Glacial Lake outlet in Google Earth / Sentinel Hub.
+  # - id: "reshun-chitral"
+  #   name: "Reshun – Upper Chitral"
+  #   region: "Khyber Pakhtunkhwa"
+  #   utm_epsg: 32642              # UTM Zone 42N
+  #   bbox: [71.75, 35.80, 72.25, 36.22]
+  #   lake:
+  #     name: "Reshun Glacial Lake (Hypothetical Breach)"
+  #     lat: 36.0850               # Placeholder in Reshun Gol — verify exact lake outlet before running
+  #     lon: 72.1850
+  #     default_dam_type: "moraine"
+  #     default_volume_m3: 4000000
+  #   stem_length_km: 50.0
+  #   notes: "Drains via Reshun Gol into the Mastuj/Chitral River past Reshun (36.155°N, 72.099°E) toward Chitral town."

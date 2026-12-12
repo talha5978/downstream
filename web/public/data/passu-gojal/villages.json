@@ -1,0 +1,101 @@
+[
+  {
+    "id": "osm-271959710",
+    "name": "Passu",
+    "lon": 74.894326,
+    "lat": 36.465816,
+    "cellIndex": 64603,
+    "reachId": 4,
+    "hand": 37.9
+  },
+  {
+    "id": "osm-739670280",
+    "name": "Husseini",
+    "lon": 74.875443,
+    "lat": 36.425356,
+    "cellIndex": 140032,
+    "reachId": 19,
+    "hand": 38.23
+  },
+  {
+    "id": "osm-271958121",
+    "name": "Gulmit",
+    "lon": 74.862464,
+    "lat": 36.387894,
+    "cellIndex": 211398,
+    "reachId": 29,
+    "hand": 39.73
+  },
+  {
+    "id": "osm-738949728",
+    "name": "Nazimabad-Pyeen",
+    "lon": 74.869054,
+    "lat": 36.339487,
+    "cellIndex": 303206,
+    "reachId": 41,
+    "hand": 19.92
+  },
+  {
+    "id": "osm-732670366",
+    "name": "Bulchi Dās",
+    "lon": 74.873298,
+    "lat": 36.3231,
+    "cellIndex": 331778,
+    "reachId": 45,
+    "hand": 0.0
+  },
+  {
+    "id": "osm-738949729",
+    "name": "Ainabad",
+    "lon": 74.868282,
+    "lat": 36.316075,
+    "cellIndex": null,
+    "reachId": null,
+    "hand": null
+  },
+  {
+    "id": "osm-4032804614",
+    "name": "Burit",
+    "lon": 74.862859,
+    "lat": 36.440771,
+    "cellIndex": null,
+    "reachId": null,
+    "hand": null
+  },
+  {
+    "id": "osm-732647425",
+    "name": "Gulkin",
+    "lon": 74.862323,
+    "lat": 36.406436,
+    "cellIndex": null,
+    "reachId": null,
+    "hand": null
+  },
+  {
+    "id": "osm-752658621",
+    "name": "Khuramabad",
+    "lon": 74.91279,
+    "lat": 36.439487,
+    "cellIndex": null,
+    "reachId": null,
+    "hand": null
+  },
+  {
+    "id": "osm-732670170",
+    "name": "Shishkat Bala",
+    "lon": 74.864253,
+    "lat": 36.354833,
+    "cellIndex": null,
+    "reachId": null,
+    "hand": null
+  },
+  {
+    "id": "osm-747797741",
+    "name": "Zarabad",
+    "lon": 74.895861,
+    "lat": 36.430906,
+    "cellIndex": null,
+    "reachId": null,
+    "hand": null
+  }
+]

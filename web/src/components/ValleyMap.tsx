@@ -84,6 +84,8 @@ export function ValleyMap({
     const ctxRef = useRef<CanvasRenderingContext2D | null>(null);
     const imgDataRef = useRef<ImageData | null>(null);
     const popupRef = useRef<maplibregl.Popup | null>(null);
+    const hoverPopupRef = useRef<maplibregl.Popup | null>(null);
+    const boundsRef = useRef<[[number, number], [number, number]] | null>(null);
 
     const onSelectRef = useRef(onSelectVillage);
     onSelectRef.current = onSelectVillage;
@@ -173,7 +175,7 @@ export function ValleyMap({
             [Math.min(...lons), Math.min(...lats)],
             [Math.max(...lons), Math.max(...lats)],
         ];
-
+        boundsRef.current = bounds;
         const map = new maplibregl.Map({
             container,
             style: {
@@ -339,11 +341,44 @@ export function ValleyMap({
             paintFloodCanvas();
         });
 
-        map.on("mouseenter", "village-pins", () => {
+        map.on("mouseenter", "village-pins", (e) => {
             map.getCanvas().style.cursor = "pointer";
+            const feat = e.features?.[0];
+            if (!feat || feat.geometry.type !== "Point") return;
+            const props = feat.properties ?? {};
+            const coords = feat.geometry.coordinates as [number, number];
+            const waveP50 = Number(props.waveP50);
+            const distKm = Number(props.distKm);
+            const inundProb = Number(props.inundProb);
+
+            const sub =
+                distKm >= 0
+                    ? waveP50 >= 0
+                        ? `Wave ${Math.round(waveP50)}m · ${
+                              inundProb >= 0.05
+                                  ? `${Math.round(inundProb * 100)}% pin flood`
+                                  : "Terrace pin"
+                          }`
+                        : `${distKm.toFixed(1)} km downstream`
+                    : "Outside corridor";
+
+            hoverPopupRef.current?.remove();
+            hoverPopupRef.current = new maplibregl.Popup({
+                closeButton: false,
+                closeOnClick: false,
+                offset: 10,
+            })
+                .setLngLat(coords)
+                .setHTML(
+                    `<div style="font-size:11px;line-height:1.35"><b style="color:#f8fafc">${props.name}</b><div style="color:#94a3b8">${sub}</div></div>`,
+                )
+                .addTo(map);
         });
+
         map.on("mouseleave", "village-pins", () => {
             map.getCanvas().style.cursor = "";
+            hoverPopupRef.current?.remove();
+            hoverPopupRef.current = null;
         });
 
         map.on("click", "village-pins", (e) => {
@@ -381,7 +416,8 @@ export function ValleyMap({
                     }
                 </div>
             `;
-
+            
+            hoverPopupRef.current?.remove();
             popupRef.current?.remove();
             popupRef.current = new maplibregl.Popup({
                 closeButton: true,
@@ -413,6 +449,7 @@ export function ValleyMap({
         return () => {
             mapLoadedRef.current = false;
             popupRef.current?.remove();
+            hoverPopupRef.current?.remove();
             map.remove();
             mapRef.current = null;
             canvasRef.current = null;
@@ -471,6 +508,21 @@ export function ValleyMap({
                     <span>{bundle.reaches.length} reaches</span>
                 </div>
             </div>
+
+            <button
+                type="button"
+                onClick={() => {
+                    const map = mapRef.current;
+                    const b = boundsRef.current;
+                    if (map && b) {
+                        map.fitBounds(b, { padding: 36, duration: 500 });
+                    }
+                }}
+                title="Reset valley extent"
+                className="absolute top-21.5 right-2.5 z-10 rounded-md border border-slate-700 bg-slate-900/95 px-2 py-1 text-[11px] font-medium text-slate-200 shadow hover:border-cyan-500/60 hover:text-cyan-200"
+            >
+                Reset
+            </button>
 
             {/* Bottom-right map legend */}
             <div className="pointer-events-none absolute right-3 bottom-20 rounded-lg border border-slate-700/80 bg-slate-950/85 p-2.5 text-[11px] text-slate-300 backdrop-blur">

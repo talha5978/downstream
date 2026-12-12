@@ -36,6 +36,7 @@ interface ControlSidebarProps {
     result: EnsembleResult | null;
     stepIdx: number;
     onOpenMethods: () => void;
+    onCopyLink: () => void; copiedLink: boolean;
 }
 
 export function ControlSidebar({
@@ -49,28 +50,40 @@ export function ControlSidebar({
     result,
     stepIdx,
     onOpenMethods,
+    copiedLink,
+    onCopyLink
 }: ControlSidebarProps) {
     const estQp = empiricalPeakDischarge(scenario.volumeM3, scenario.damType);
 
     return (
         <aside className="flex h-full w-80 shrink-0 flex-col border-r border-slate-800 bg-slate-950 text-slate-200">
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
+            <div className="flex items-center justify-between gap-2 border-b border-slate-800 px-4 py-3">
                 <div>
                     <h1 className="text-base font-bold tracking-tight text-white">
                         DOWNSTREAM
                     </h1>
                     <p className="text-[11px] text-slate-400">
-                        Probabilistic GLOF Flood Routing
+                        Probabilistic GLOF Routing
                     </p>
                 </div>
-                <button
-                    type="button"
-                    onClick={onOpenMethods}
-                    className="rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-medium text-cyan-300 hover:border-cyan-500/50 hover:bg-slate-800"
-                >
-                    Methods &amp; Tests
-                </button>
+                <div className="flex items-center gap-1.5">
+                    <button
+                        type="button"
+                        onClick={onCopyLink}
+                        title="Copy reproducible scenario link"
+                        className="rounded-md border border-slate-700 bg-slate-900 px-2 py-1 text-[11px] font-medium text-slate-300 hover:border-cyan-500/50 hover:text-cyan-200"
+                    >
+                        {copiedLink ? "Copied!" : "Share"}
+                    </button>
+                    <button
+                        type="button"
+                        onClick={onOpenMethods}
+                        className="rounded-md border border-slate-700 bg-slate-900 px-2 py-1 text-[11px] font-medium text-cyan-300 hover:border-cyan-500/50 hover:bg-slate-800"
+                    >
+                        Methods
+                    </button>
+                </div>
             </div>
 
             {/* Scrollable Controls */}
